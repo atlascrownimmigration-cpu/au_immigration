@@ -393,6 +393,110 @@ function VevoFirstParty() {
     window.open(visaPdf, "_blank");
   };
 
+  const parseDateParts = (input) => {
+    if (!input) return null;
+    const str = String(input).trim();
+    if (!str) return null;
+
+    // 1. ISO or YYYY-MM-DD / YYYY/MM/DD
+    const ymdMatch = str.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+    if (ymdMatch) {
+      return {
+        year: parseInt(ymdMatch[1], 10),
+        month: parseInt(ymdMatch[2], 10),
+        day: parseInt(ymdMatch[3], 10),
+      };
+    }
+
+    const monthMap = {
+      jan: 1, january: 1,
+      feb: 2, february: 2,
+      mar: 3, march: 3,
+      apr: 4, april: 4,
+      may: 5,
+      jun: 6, june: 6,
+      jul: 7, july: 7,
+      aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9,
+      oct: 10, october: 10,
+      nov: 11, november: 11,
+      dec: 12, december: 12,
+    };
+
+    // 2. "DD Month YYYY" or "DD-Month-YYYY" (e.g. 15 May 1990, 01 Jan 2000)
+    const dmyAlphaMatch = str.match(/^(\d{1,2})[\s\-/,]+([a-zA-Z]+)[\s\-/,]+(\d{4})/);
+    if (dmyAlphaMatch) {
+      const d = parseInt(dmyAlphaMatch[1], 10);
+      const m = monthMap[dmyAlphaMatch[2].toLowerCase()];
+      const y = parseInt(dmyAlphaMatch[3], 10);
+      if (m) {
+        return { year: y, month: m, day: d };
+      }
+    }
+
+    // 3. "Month DD YYYY" or "Month DD, YYYY" (e.g. May 15, 1990)
+    const mdyAlphaMatch = str.match(/^([a-zA-Z]+)[\s\-/,]+(\d{1,2})[\s\-/,]+(\d{4})/);
+    if (mdyAlphaMatch) {
+      const m = monthMap[mdyAlphaMatch[1].toLowerCase()];
+      const d = parseInt(mdyAlphaMatch[2], 10);
+      const y = parseInt(mdyAlphaMatch[3], 10);
+      if (m) {
+        return { year: y, month: m, day: d };
+      }
+    }
+
+    // 4. "DD/MM/YYYY" or "DD-MM-YYYY" or "DD.MM.YYYY" or "DD MM YYYY"
+    const dmyNumMatch = str.match(/^(\d{1,2})[\s\-/. ]+(\d{1,2})[\s\-/. ]+(\d{4})$/);
+    if (dmyNumMatch) {
+      const d = parseInt(dmyNumMatch[1], 10);
+      const m = parseInt(dmyNumMatch[2], 10);
+      const y = parseInt(dmyNumMatch[3], 10);
+      if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        return { year: y, month: m, day: d };
+      }
+    }
+
+    // 5. Raw 8 digits "DDMMYYYY"
+    const raw8Match = str.match(/^(\d{2})(\d{2})(\d{4})$/);
+    if (raw8Match) {
+      const d = parseInt(raw8Match[1], 10);
+      const m = parseInt(raw8Match[2], 10);
+      const y = parseInt(raw8Match[3], 10);
+      if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+        return { year: y, month: m, day: d };
+      }
+    }
+
+    // 6. Fallback: native Date parse
+    const parsed = new Date(str);
+    if (!isNaN(parsed.getTime())) {
+      if (str.includes("T") || str.endsWith("Z")) {
+        return {
+          year: parsed.getUTCFullYear(),
+          month: parsed.getUTCMonth() + 1,
+          day: parsed.getUTCDate(),
+        };
+      }
+      return {
+        year: parsed.getFullYear(),
+        month: parsed.getMonth() + 1,
+        day: parsed.getDate(),
+      };
+    }
+
+    return null;
+  };
+
+  const areDatesEqual = (d1, d2) => {
+    if (!d1 || !d2) return false;
+    const p1 = parseDateParts(d1);
+    const p2 = parseDateParts(d2);
+    if (!p1 || !p2) {
+      return String(d1).trim().toLowerCase() === String(d2).trim().toLowerCase();
+    }
+    return p1.year === p2.year && p1.month === p2.month && p1.day === p2.day;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -427,7 +531,15 @@ function VevoFirstParty() {
 
       if (response.ok) {
         const data = await response.json();
-        setVisaData(data);
+        const backendDob = data.dateOfBirth || data.dob || data.DateOfBirth;
+
+        if (!backendDob || !areDatesEqual(dob, backendDob)) {
+          setVisaData(null);
+          setError("Date of birth does not match our records.");
+        } else {
+          setVisaData(data);
+          setError("");
+        }
       } else {
         const err = await response.json();
         setError(err.message || "Visa not found");
