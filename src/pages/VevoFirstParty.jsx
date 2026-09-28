@@ -1046,70 +1046,102 @@ function VevoFirstParty() {
                       Canberra, Australia
                     </td>
                   </tr>
+                  {visaData.familyName && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Family name</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.familyName}</td>
                   </tr>
+                  )}
+                  {visaData.givenNames && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Given name(s)</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.givenNames}</td>
                   </tr>
+                  )}
+                  {visaData.dateOfBirth && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Date of birth</td>
                     <td style={{ padding: "8px 10px" }}>{formatDate(visaData.dateOfBirth)}</td>
                   </tr>
+                  )}
+                  {visaData.documentNumber && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Document number</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.documentNumber}</td>
                   </tr>
+                  )}
+                  {visaData.nationality && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Nationality</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.nationality}</td>
                   </tr>
+                  )}
+                  {visaData.visaClassSubclass && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa class / subclass</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.visaClassSubclass}</td>
                   </tr>
+                  )}
+                  {visaData.visaApplicant && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa applicant</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.visaApplicant}</td>
                   </tr>
+                  )}
+                  {visaData.visaGrantDate && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa grant date</td>
                     <td style={{ padding: "8px 10px" }}>{formatDate(visaData.visaGrantDate)}</td>
                   </tr>
+                  )}
+                  {visaData.visaExpiryDate && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa expiry date</td>
                     <td style={{ padding: "8px 10px" }}>{formatDate(visaData.visaExpiryDate)}</td>
                   </tr>
+                  )}
+                  {visaData.visaStatus && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa status</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.visaStatus}</td>
                   </tr>
+                  )}
+                  {visaData.visaGrantNumber && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa grant number</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.visaGrantNumber}</td>
                   </tr>
+                  )}
+                  {visaData.entriesAllowed && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Entries allowed</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.entriesAllowed}</td>
                   </tr>
+                  )}
+                  {visaData.mustNotArriveAfter && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Must not arrive after</td>
                     <td style={{ padding: "8px 10px" }}>{formatDate(visaData.mustNotArriveAfter)}</td>
                   </tr>
+                  )}
+                  {visaData.enterBeforeDate && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Enter before date</td>
                     <td style={{ padding: "8px 10px" }}>{formatDate(visaData.enterBeforeDate)}</td>
                   </tr>
+                  )}
+                  {visaData.periodOfStay && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Period of stay</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.periodOfStay}</td>
                   </tr>
+                  )}
+                  {visaData.visaType && (
                   <tr>
                     <td style={{ padding: "8px 10px" }}>Visa type</td>
                     <td style={{ padding: "8px 10px" }}>{visaData.visaType}</td>
                   </tr>
+                  )}
                 </tbody>
               </table>
             </div>
