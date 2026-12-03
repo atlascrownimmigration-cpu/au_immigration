@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL, parseJsonSafe } from '../config';
 import './dashboard.css';
 
 const initialVisaData = {
@@ -28,7 +29,6 @@ function Dashboard() {
   const role = localStorage.getItem('role');
   const token = localStorage.getItem('token');
   const navigate = useNavigate();
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const [activeTab, setActiveTab] = useState('visas'); // 'visas' or 'accounts'
 
@@ -110,8 +110,8 @@ function Dashboard() {
       } else if (response.status === 401) {
         handleLogout();
       } else {
-        const error = await response.json();
-        alert(`Failed to create ${type}: ${error.message}`);
+        const error = await parseJsonSafe(response);
+        alert(`Failed to create ${type}: ${error.message || response.statusText || response.status}`);
       }
     } catch (error) {
       alert('Error creating account');
@@ -159,8 +159,8 @@ function Dashboard() {
       } else if (response.status === 401) {
         handleLogout();
       } else {
-        const error = await response.json();
-        alert(`Failed to create visa: ${error.message}`);
+        const error = await parseJsonSafe(response);
+        alert(`Failed to create visa: ${error.message || response.statusText || response.status}`);
       }
     } catch (error) {
       alert('Error creating visa');
@@ -179,8 +179,8 @@ function Dashboard() {
         alert('Visa deleted successfully!');
         fetchVisas();
       } else {
-        const error = await response.json();
-        alert(`Failed to delete visa: ${error.message}`);
+        const error = await parseJsonSafe(response);
+        alert(`Failed to delete visa: ${error.message || response.statusText || response.status}`);
       }
     } catch (error) {
       alert('Error deleting visa');

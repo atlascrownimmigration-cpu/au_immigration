@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { API_URL, parseJsonSafe } from '../config';
 import './immiaccount.css';
 import logoHA from '../assets/images/logo-ha.png';
 
@@ -8,7 +9,6 @@ function ImmiAccountLogin() {
   const [password, setPassword] = useState('');
 
   const navigate = useNavigate();
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const handleLogin = async () => {
     try {
@@ -31,8 +31,8 @@ function ImmiAccountLogin() {
         alert('Login successful!');
         navigate('/dashboard');
       } else {
-        const errorData = await response.json();
-        alert(`Login failed: ${errorData.message}`);
+        const errorData = await parseJsonSafe(response);
+        alert(`Login failed: ${errorData.message || response.statusText || response.status}`);
       }
     } catch (error) {
       alert('Login error');

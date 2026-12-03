@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_URL, parseJsonSafe } from "../config";
 import { HelpCircle, Calendar, Home, ChevronLeft, ChevronRight, X } from "lucide-react";
 import html2pdf from "html2pdf.js";
 import "./vevo.css";
@@ -332,8 +333,6 @@ function VevoFirstParty() {
     setShowDobSuggestions(false);
   };
 
-  const API_URL = import.meta.env.VITE_API_URL;
-
   const formatDate = (dateString) => {
     if (!dateString) return "";
     try {
@@ -541,7 +540,7 @@ function VevoFirstParty() {
           setError("");
         }
       } else {
-        const err = await response.json();
+        const err = await parseJsonSafe(response);
         setError(err.message || "Visa not found");
       }
     } catch (err) {

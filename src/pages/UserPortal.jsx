@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL, parseJsonSafe } from '../config';
 
 function UserPortal() {
   const role = localStorage.getItem('role');
   const token = localStorage.getItem('token');
   const navigate = useNavigate();
-  const API_URL = import.meta.env.VITE_API_URL;
 
   const [grantNumber, setGrantNumber] = useState('');
   const [visaData, setVisaData] = useState(null);
@@ -34,7 +34,7 @@ function UserPortal() {
       } else if (response.status === 401) {
         handleLogout();
       } else {
-        const err = await response.json();
+        const err = await parseJsonSafe(response);
         setError(err.message || 'Visa not found');
       }
     } catch (error) {
